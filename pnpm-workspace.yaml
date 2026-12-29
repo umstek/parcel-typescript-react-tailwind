@@ -3,3 +3,8 @@ allowBuilds:
   "@swc/core": true
   lmdb: true
   msgpackr-extract: true
+
+overrides:
+  # Newer versions break every Parcel build: @mischnic/json-sourcemap asks for a
+  # "json" dialect that its grammar never declared, and 1.4.11+ rejects that.
+  "@mischnic/json-sourcemap>@lezer/lr": 1.4.10
